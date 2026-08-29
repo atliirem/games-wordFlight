@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123363" />
+  <title>OKA • Word Flight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game" aria-label="OKA Word Flight English word game">
+    <div class="sky-glow"></div>
+
+    <header class="topbar">
+      <div class="brand"><img src="assets/oka-logo.png" alt="OKA Online Kids Academy"></div>
+      <div class="mission">
+        <span class="eyebrow">MISSION 01 · FRUIT ISLANDS</span>
+        <div class="mission-line"><b id="missionText">Catch the letters in order!</b><span id="wordCount">1 / 3</span></div>
+        <div class="progress"><i id="missionProgress"></i></div>
+      </div>
+      <div class="actions">
+        <div class="score" aria-label="Star score"><span>★</span><b id="score">0</b></div>
+        <button id="soundBtn" class="round-btn" aria-label="Turn sound on or off" aria-pressed="true">♫</button>
+        <button id="helpBtn" class="round-btn" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <section id="playfield" class="playfield">
+      <div class="route-track" aria-hidden="true"></div>
+      <div id="wind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="flightControls" aria-label="Flight controls">
+        <div class="vertical-controls">
+          <button id="upBtn" aria-label="Climb">▲</button>
+          <button id="downBtn" aria-label="Descend">▼</button>
+        </div>
+        <button id="boostBtn" aria-label="Hold to fly faster"><span>BOOST</span> ➜</button>
+      </div>
+      <div class="target-card">
+        <div class="fruit" id="fruitEmoji">🍎</div>
+        <div><small>TARGET WORD</small><strong id="targetWord" aria-label="Target word"></strong></div>
+        <button id="speakBtn" aria-label="Listen to the word">🔊 <span>Listen</span></button>
+      </div>
+
+        <div class="hint" id="mouseHint"><span class="tap-up">▲</span> Tap above / ↑: climb <i></i> Tap below / ↓: descend <span class="tap-down">▼</span></div>
+      <div id="lanes" aria-hidden="true"></div>
+      <div id="letters" aria-live="polite"></div>
+      <div id="particles"></div>
+      <div id="copter" aria-label="OKA airplane">
+        <img src="assets/oka-airplane-giraffe-pilot.png" alt="">
+        <span class="propeller-glint" aria-hidden="true"></span>
+        <i></i>
+      </div>
+    </section>
+
+    <div id="toast" role="status"></div>
+    <div id="rewardStar" aria-hidden="true">★</div>
+
+    <section id="intro" class="overlay open">
+      <div class="modal intro-card">
+        <div class="badge">NEW MISSION</div>
+        <h1>Word <em>Flight</em></h1>
+        <p>Use the flight controls to change lanes, hold <strong>BOOST</strong> to fly faster, catch letters in order, and avoid the cute bombs!</p>
+        <div class="pilot-picker" aria-label="Choose your pilot">
+          <b>PICK YOUR FLYING BUDDY!</b>
+          <div class="pilot-options">
+            <button type="button" class="pilot-option gigi-card selected" data-pilot="giraffe" aria-label="Choose Gigi the giraffe" aria-pressed="true"><span class="pilot-spark">★</span><img class="giraffe-face" src="assets/gigi-profile-transparent.png" alt=""><strong>Gigi</strong></button>
+            <button type="button" class="pilot-option bobo-card" data-pilot="monkey" aria-label="Choose Bobo the monkey" aria-pressed="false"><span class="pilot-spark">★</span><img class="monkey-face" src="assets/bobo-profile-transparent.png" alt=""><strong>Bobo</strong></button>
+          </div>
+        </div>
+        <div class="mini-demo"><span class="demo-plane">✈</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span></div>
+        <button id="startBtn" class="primary">Start flying <span>→</span></button>
+        <small>3 words · about 2 minutes</small>
+      </div>
+    </section>
+
+    <section id="help" class="overlay">
+      <div class="modal help-card">
+        <button class="close" data-close="help">×</button>
+        <span class="modal-icon">🕹️</span><h2>How to play</h2>
+        <ol><li>Tap ▲ or press ↑ to climb.</li><li>Tap ▼ or press ↓ to descend.</li><li>Hold BOOST, →, or Space to fly faster.</li><li>Avoid the cute bombs—they remove your latest letter!</li></ol>
+        <button class="primary" data-close="help">Got it!</button>
+      </div>
+    </section>
+
+    <section id="complete" class="overlay">
+      <div class="modal complete-card">
+        <div class="trophy">🏆</div><span class="eyebrow">MISSION COMPLETE</span>
+        <h2>Great flight!</h2><p>You completed <b>APPLE</b>, <b>BANANA</b>, and <b>CHERRY</b>.</p>
+        <div class="final-score"><span>★</span><strong id="finalScore">0</strong><small>TOTAL SCORE</small></div>
+        <button id="againBtn" class="primary">Play again ↻</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
