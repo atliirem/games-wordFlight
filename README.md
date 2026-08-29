@@ -1,4 +1,4 @@
-# ✈️ OKA Word Flight
+# ✈️ Game- Word Flight
 **OKA Word Flight**, çocukların İngilizce kelimeleri eğlenerek öğrenmesi için hazırlanmış, tarayıcı tabanlı bir eğitici uçuş oyunudur. Oyuncu, Gigi veya Bobo'yu pilot olarak seçer; uçağı farklı şeritlerde yönlendirir ve hedef kelimeyi tamamlamak için harfleri doğru sırayla toplar.
 
 Oyun masaüstü, tablet ve telefon ekranlarına uyum sağlar. Klavye, fare ve dokunmatik kontrolleri destekler.
