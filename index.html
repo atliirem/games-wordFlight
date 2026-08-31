@@ -49,7 +49,7 @@
       <div id="letters" aria-live="polite"></div>
       <div id="particles"></div>
       <div id="copter" aria-label="OKA airplane">
-        <img src="assets/oka-airplane-giraffe-pilot.png" alt="">
+        <img src="assets/oka-airplane-gigi-uniform-v3.png" alt="">
         <span class="propeller-glint" aria-hidden="true"></span>
         <i></i>
       </div>
@@ -60,19 +60,37 @@
 
     <section id="intro" class="overlay open">
       <div class="modal intro-card">
-        <div class="badge">NEW MISSION</div>
-        <h1>Word <em>Flight</em></h1>
-        <p>Use the flight controls to change lanes, hold <strong>BOOST</strong> to fly faster, catch letters in order, and avoid the cute bombs!</p>
-        <div class="pilot-picker" aria-label="Choose your pilot">
-          <b>PICK YOUR FLYING BUDDY!</b>
-          <div class="pilot-options">
-            <button type="button" class="pilot-option gigi-card selected" data-pilot="giraffe" aria-label="Choose Gigi the giraffe" aria-pressed="true"><span class="pilot-spark">★</span><img class="giraffe-face" src="assets/gigi-profile-transparent.png" alt=""><strong>Gigi</strong></button>
-            <button type="button" class="pilot-option bobo-card" data-pilot="monkey" aria-label="Choose Bobo the monkey" aria-pressed="false"><span class="pilot-spark">★</span><img class="monkey-face" src="assets/bobo-profile-transparent.png" alt=""><strong>Bobo</strong></button>
-          </div>
+        <div class="setup-steps" aria-label="Game setup, 2 steps">
+          <div class="setup-step active" data-setup-indicator="1"><b>1</b><span>MISSION</span></div>
+          <i></i>
+          <div class="setup-step" data-setup-indicator="2"><b>2</b><span>CHOOSE PILOT</span></div>
         </div>
-        <div class="mini-demo"><span class="demo-plane">✈</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span></div>
-        <button id="startBtn" class="primary">Start flying <span>→</span></button>
-        <small>3 words · about 2 minutes</small>
+
+        <section id="missionStep" class="intro-step" aria-labelledby="introTitle">
+          <div class="badge">NEW MISSION</div>
+          <h1 id="introTitle">Word <em>Flight</em></h1>
+          <p>Use the flight controls to change lanes, hold <strong>BOOST</strong> to fly faster, catch letters in order, and avoid the cute bombs!</p>
+          <div class="mini-demo"><span class="demo-plane">✈</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span></div>
+          <button id="nextPilotBtn" class="primary" type="button">Choose your pilot <span>→</span></button>
+          <small>3 words · about 2 minutes</small>
+        </section>
+
+        <section id="pilotStep" class="intro-step hidden" aria-labelledby="pilotTitle">
+          <div class="badge">STEP 2</div>
+          <h2 id="pilotTitle">Choose your pilot</h2>
+          <p class="pilot-lead">Who will fly the OKA airplane?</p>
+          <div class="pilot-picker" aria-label="Choose your pilot">
+            <div class="pilot-options">
+              <button type="button" class="pilot-option gigi-card" data-pilot="giraffe" aria-label="Choose Gigi the giraffe" aria-pressed="false"><span class="pilot-spark">✓</span><img class="giraffe-face" src="assets/gigi-pilot.png" alt="Gigi wearing a pilot uniform"><strong>Gigi</strong><small>BRAVE PILOT</small></button>
+              <button type="button" class="pilot-option bobo-card" data-pilot="monkey" aria-label="Choose Bobo the monkey" aria-pressed="false"><span class="pilot-spark">✓</span><img class="monkey-face" src="assets/bobo-pilot.png" alt="Bobo wearing a pilot uniform"><strong>Bobo</strong><small>HAPPY PILOT</small></button>
+            </div>
+          </div>
+          <p id="pilotHint" class="pilot-hint" role="status">Select Gigi or Bobo to continue.</p>
+          <div class="pilot-actions">
+            <button id="backMissionBtn" class="secondary" type="button">← Back</button>
+            <button id="startBtn" class="primary" type="button" disabled>Choose a pilot</button>
+          </div>
+        </section>
       </div>
     </section>
 
