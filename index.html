@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20260901-7" />
 </head>
 <body>
   <main id="game" aria-label="OKA Word Flight English word game">
@@ -17,7 +17,7 @@
     <header class="topbar">
       <div class="brand"><img src="assets/oka-logo.png" alt="OKA Online Kids Academy"></div>
       <div class="mission">
-        <span class="eyebrow">MISSION 01 · FRUIT ISLANDS</span>
+        <span id="missionEyebrow" class="eyebrow">MISSION 01 · FRUIT ISLANDS</span>
         <div class="mission-line"><b id="missionText">Catch the letters in order!</b><span id="wordCount">1 / 3</span></div>
         <div class="progress"><i id="missionProgress"></i></div>
       </div>
@@ -60,10 +60,12 @@
 
     <section id="intro" class="overlay open">
       <div class="modal intro-card">
-        <div class="setup-steps" aria-label="Game setup, 2 steps">
+        <div class="setup-steps" aria-label="Game setup, 3 steps">
           <div class="setup-step active" data-setup-indicator="1"><b>1</b><span>MISSION</span></div>
           <i></i>
-          <div class="setup-step" data-setup-indicator="2"><b>2</b><span>CHOOSE PILOT</span></div>
+          <div class="setup-step" data-setup-indicator="2"><b>2</b><span>CHOOSE WORLD</span></div>
+          <i></i>
+          <div class="setup-step" data-setup-indicator="3"><b>3</b><span>CHOOSE PILOT</span></div>
         </div>
 
         <section id="missionStep" class="intro-step" aria-labelledby="introTitle">
@@ -71,12 +73,29 @@
           <h1 id="introTitle">Word <em>Flight</em></h1>
           <p>Use the flight controls to change lanes, hold <strong>BOOST</strong> to fly faster, catch letters in order, and avoid the cute bombs!</p>
           <div class="mini-demo"><span class="demo-plane">✈</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span></div>
-          <button id="nextPilotBtn" class="primary" type="button">Choose your pilot <span>→</span></button>
+          <button id="nextPilotBtn" class="primary" type="button">Choose your world <span>→</span></button>
           <small>3 words · about 2 minutes</small>
         </section>
 
-        <section id="pilotStep" class="intro-step hidden" aria-labelledby="pilotTitle">
+        <section id="themeStep" class="intro-step theme-step hidden" aria-labelledby="themeTitle">
           <div class="badge">STEP 2</div>
+          <h2 id="themeTitle">Choose your world</h2>
+          <p class="pilot-lead">Where should today’s flight take place?</p>
+          <div class="theme-options" aria-label="Choose a flight background">
+            <button type="button" class="theme-option" data-background="fruit" aria-label="Choose Fruit Islands" aria-pressed="false" style="--theme-thumb:url('assets/flight-route-wide.jpg')"><span class="theme-check">✓</span><i></i><strong>Fruit Islands</strong><small>Sunny orchards</small></button>
+            <button type="button" class="theme-option" data-background="night" aria-label="Choose Twilight Valley" aria-pressed="false" style="--theme-thumb:url('assets/natural-night-route-v2.png')"><span class="theme-check">✓</span><i></i><strong>Twilight Valley</strong><small>Moonlit countryside</small></button>
+            <button type="button" class="theme-option" data-background="pink" aria-label="Choose Pink Cloud Gardens" aria-pressed="false" style="--theme-thumb:url('assets/pink-clouds-route-v1.png')"><span class="theme-check">✓</span><i></i><strong>Pink Cloud Gardens</strong><small>Dreamy sunset flight</small></button>
+            <button type="button" class="theme-option" data-background="snow" aria-label="Choose Snowy Ocean" aria-pressed="false" style="--theme-thumb:url('assets/snowy-ocean-route-v1.png')"><span class="theme-check">✓</span><i></i><strong>Snowy Ocean</strong><small>Ice &amp; turquoise sea</small></button>
+          </div>
+          <p id="themeHint" class="pilot-hint" role="status">Select a world to continue.</p>
+          <div class="pilot-actions">
+            <button id="backIntroBtn" class="secondary" type="button">← Back</button>
+            <button id="themeContinueBtn" class="primary" type="button" disabled>Choose a world</button>
+          </div>
+        </section>
+
+        <section id="pilotStep" class="intro-step hidden" aria-labelledby="pilotTitle">
+          <div class="badge">STEP 3</div>
           <h2 id="pilotTitle">Choose your pilot</h2>
           <p class="pilot-lead">Who will fly the OKA airplane?</p>
           <div class="pilot-picker" aria-label="Choose your pilot">
@@ -87,7 +106,7 @@
           </div>
           <p id="pilotHint" class="pilot-hint" role="status">Select Gigi or Bobo to continue.</p>
           <div class="pilot-actions">
-            <button id="backMissionBtn" class="secondary" type="button">← Back</button>
+            <button id="backMissionBtn" class="secondary" type="button">← World</button>
             <button id="startBtn" class="primary" type="button" disabled>Choose a pilot</button>
           </div>
         </section>
@@ -112,6 +131,6 @@
       </div>
     </section>
   </main>
-  <script src="game.js"></script>
+  <script src="game.js?v=20260901-7"></script>
 </body>
 </html>
